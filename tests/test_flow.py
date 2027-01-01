@@ -46,7 +46,8 @@ def send(text):
 
 def test_approval_replay_change_cancel_and_stale_version():
     api.setup()
-    r = send("3 cases Cape ahi")
+    phrase = "buyer special " + uuid4().hex
+    r = send("3 cases " + phrase)
     assert r["state"] == "review"
     key = r["id"]
     line = dict(sku="DL004", unit="case", qty=3, source=0)
@@ -59,7 +60,7 @@ def test_approval_replay_change_cancel_and_stale_version():
     )
     saved = client.post(url, json=dict(intent="new", lines=[line])).json()
     assert saved["state"] == "posted"
-    assert send("2 cases Cape ahi")["draft"]["lines"][0]["sku"] == "DL004"
+    assert send("2 cases " + phrase)["draft"]["lines"][0]["sku"] == "DL004"
     # Replay a lost successful response straight to the ERP.
     response = api.httpx.post(
         os.getenv("ERP_URL", "http://127.0.0.1:3000/api/erp"),

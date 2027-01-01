@@ -91,7 +91,7 @@ export default function Home() {
     [busy, wait] = useState(false),
     [query, search] = useState("");
   const [composing, compose] = useState(false),
-    [text, write] = useState("2 cases Cape ahi"),
+    [text, write] = useState("2 cases Cape yellowfin tuna"),
     [buyer, account] = useState("C01");
   const [channel, via] = useState("text"),
     [ref, reference] = useState("");
@@ -625,3 +625,4 @@ function Editor({
     </section>
   );
 }
+
