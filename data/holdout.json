@@ -1,0 +1,479 @@
+[
+  {
+    "id": "S004",
+    "customer": "C04",
+    "body": "Need 5 cases fryer cod for Friday",
+    "channel": "text",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL016",
+          "qty": 5
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S008",
+    "customer": "C08",
+    "body": "pls 3 cases roast cut",
+    "channel": "email",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL032",
+          "qty": 3
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S023",
+    "customer": "C05",
+    "body": "2 bags Vale chkn breast",
+    "channel": "email",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL023",
+          "qty": 2
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S017",
+    "customer": "C06",
+    "body": "same as last week pls!",
+    "channel": "email",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL022",
+          "qty": 2
+        },
+        {
+          "sku": "DL042",
+          "qty": 3
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S012",
+    "customer": "C02",
+    "body": "Send 2 cases house rice, thanks",
+    "channel": "WhatsApp",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL042",
+          "qty": 2
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S013",
+    "customer": "C03",
+    "body": "3 bags house rice",
+    "channel": "text",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL043",
+          "qty": 3
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S054",
+    "customer": "C03",
+    "body": "2 cases cape ahi 2x5lb",
+    "channel": "WhatsApp",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL001",
+          "qty": 2
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S076",
+    "customer": "C04",
+    "body": "Thanks for the delivery!",
+    "channel": "text",
+    "gold": {
+      "intent": "other",
+      "lines": [],
+      "review": true
+    }
+  },
+  {
+    "id": "S021",
+    "customer": "C04",
+    "body": "4 bags vale atl salmon",
+    "channel": "WhatsApp",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL007",
+          "qty": 4
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S009",
+    "customer": "C09",
+    "body": "four cs grill thighs",
+    "channel": "WhatsApp",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL033",
+          "qty": 4
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S044",
+    "customer": "C05",
+    "body": "3 bags Vale sunflower oil",
+    "channel": "email",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL151",
+          "qty": 3
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S053",
+    "customer": "C01",
+    "body": "3 cases Cape yellowfin tuna 5 x 2 lb",
+    "channel": "email",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL004",
+          "qty": 3
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S060",
+    "customer": "C09",
+    "body": "one case of fish",
+    "channel": "WhatsApp",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": null,
+          "qty": 1
+        }
+      ],
+      "review": true
+    }
+  },
+  {
+    "id": "S048",
+    "customer": "C01",
+    "body": "3 cases dock tuna, 2 cases house rice",
+    "channel": "WhatsApp",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL001",
+          "qty": 3
+        },
+        {
+          "sku": "DL041",
+          "qty": 2
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S040",
+    "customer": "C06",
+    "body": "7 cases atlas chickpeass",
+    "channel": "text",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL134",
+          "qty": 7
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S028",
+    "customer": "C08",
+    "body": "3 bags vale romas",
+    "channel": "text",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL071",
+          "qty": 3
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S051",
+    "customer": "C09",
+    "body": "three cases atlas dark roast",
+    "channel": "WhatsApp",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL194",
+          "qty": 3
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S065",
+    "customer": "C02",
+    "body": "make it 3 cases brunch fish instead",
+    "channel": "email",
+    "gold": {
+      "intent": "change",
+      "lines": [
+        {
+          "sku": "DL006",
+          "qty": 3
+        }
+      ],
+      "review": true
+    }
+  },
+  {
+    "id": "S042",
+    "customer": "C08",
+    "body": "6 cases Atlas tom paste",
+    "channel": "WhatsApp",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL142",
+          "qty": 6
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S073",
+    "customer": "C10",
+    "body": "please cancel C10-W1",
+    "channel": "text",
+    "gold": {
+      "intent": "cancel",
+      "lines": [],
+      "review": true
+    }
+  },
+  {
+    "id": "S036",
+    "customer": "C09",
+    "body": "5 cases atlas unsalted buter",
+    "channel": "WhatsApp",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL110",
+          "qty": 5
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S003",
+    "customer": "C03",
+    "body": "3 bags small prawns",
+    "channel": "WhatsApp",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL011",
+          "qty": 3
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S058",
+    "customer": "C02",
+    "body": "2 cases Cape ahi",
+    "channel": "text",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": null,
+          "qty": 2
+        }
+      ],
+      "review": true
+    }
+  },
+  {
+    "id": "S038",
+    "customer": "C02",
+    "body": "4 bags vale mozz",
+    "channel": "email",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL123",
+          "qty": 4
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S056",
+    "customer": "C05",
+    "body": "some house scallops",
+    "channel": "email",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL017",
+          "qty": null
+        }
+      ],
+      "review": true
+    }
+  },
+  {
+    "id": "S035",
+    "customer": "C10",
+    "body": "3 bags vale greek yoghurt",
+    "channel": "email",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL107",
+          "qty": 3
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S049",
+    "customer": "C03",
+    "body": "4 bags small prawns; 2 bags house rice",
+    "channel": "text",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL011",
+          "qty": 4
+        },
+        {
+          "sku": "DL043",
+          "qty": 2
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S075",
+    "customer": "C03",
+    "body": "what price for 2 bags small prawns?",
+    "channel": "WhatsApp",
+    "gold": {
+      "intent": "other",
+      "lines": [],
+      "review": true
+    }
+  },
+  {
+    "id": "S045",
+    "customer": "C07",
+    "body": "3 cases Atlas rice vin",
+    "channel": "WhatsApp",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL158",
+          "qty": 3
+        }
+      ],
+      "review": false
+    }
+  },
+  {
+    "id": "S029",
+    "customer": "C10",
+    "body": "pls send 4 cases Atlas spinach",
+    "channel": "email",
+    "gold": {
+      "intent": "new",
+      "lines": [
+        {
+          "sku": "DL074",
+          "qty": 4
+        }
+      ],
+      "review": false
+    }
+  }
+]

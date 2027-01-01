@@ -1,1 +1,422 @@
-[{"id":"C01","name":"Pier Nine","aliases":{"dock tuna":"DL001"},"history":[]}]
+[
+  {
+    "id": "C01",
+    "name": "Pier Nine",
+    "aliases": {
+      "dock tuna": "DL001",
+      "house rice": "DL041"
+    },
+    "history": [
+      {
+        "id": "C01-W1",
+        "days": 7,
+        "lines": [
+          {
+            "sku": "DL001",
+            "qty": 2,
+            "unit": "case"
+          },
+          {
+            "sku": "DL041",
+            "qty": 3,
+            "unit": "case"
+          }
+        ]
+      },
+      {
+        "id": "C01-W2",
+        "days": 14,
+        "lines": [
+          {
+            "sku": "DL001",
+            "qty": 3,
+            "unit": "case"
+          },
+          {
+            "sku": "DL041",
+            "qty": 3,
+            "unit": "case"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C02",
+    "name": "Counter East",
+    "aliases": {
+      "brunch fish": "DL006",
+      "house rice": "DL042"
+    },
+    "history": [
+      {
+        "id": "C02-W1",
+        "days": 7,
+        "lines": [
+          {
+            "sku": "DL006",
+            "qty": 2,
+            "unit": "case"
+          },
+          {
+            "sku": "DL042",
+            "qty": 3,
+            "unit": "case"
+          }
+        ]
+      },
+      {
+        "id": "C02-W2",
+        "days": 14,
+        "lines": [
+          {
+            "sku": "DL006",
+            "qty": 3,
+            "unit": "case"
+          },
+          {
+            "sku": "DL042",
+            "qty": 3,
+            "unit": "case"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C03",
+    "name": "Kite Kitchen",
+    "aliases": {
+      "small prawns": "DL011",
+      "house rice": "DL043"
+    },
+    "history": [
+      {
+        "id": "C03-W1",
+        "days": 7,
+        "lines": [
+          {
+            "sku": "DL011",
+            "qty": 2,
+            "unit": "bag"
+          },
+          {
+            "sku": "DL043",
+            "qty": 3,
+            "unit": "bag"
+          }
+        ]
+      },
+      {
+        "id": "C03-W2",
+        "days": 14,
+        "lines": [
+          {
+            "sku": "DL011",
+            "qty": 3,
+            "unit": "bag"
+          },
+          {
+            "sku": "DL043",
+            "qty": 3,
+            "unit": "bag"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C04",
+    "name": "Juniper",
+    "aliases": {
+      "fryer cod": "DL016",
+      "house rice": "DL044"
+    },
+    "history": [
+      {
+        "id": "C04-W1",
+        "days": 7,
+        "lines": [
+          {
+            "sku": "DL016",
+            "qty": 2,
+            "unit": "case"
+          },
+          {
+            "sku": "DL044",
+            "qty": 3,
+            "unit": "case"
+          }
+        ]
+      },
+      {
+        "id": "C04-W2",
+        "days": 14,
+        "lines": [
+          {
+            "sku": "DL016",
+            "qty": 3,
+            "unit": "case"
+          },
+          {
+            "sku": "DL044",
+            "qty": 3,
+            "unit": "case"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C05",
+    "name": "Bowl Club",
+    "aliases": {
+      "house scallops": "DL017",
+      "house rice": "DL041"
+    },
+    "history": [
+      {
+        "id": "C05-W1",
+        "days": 7,
+        "lines": [
+          {
+            "sku": "DL017",
+            "qty": 2,
+            "unit": "case"
+          },
+          {
+            "sku": "DL041",
+            "qty": 3,
+            "unit": "case"
+          }
+        ]
+      },
+      {
+        "id": "C05-W2",
+        "days": 14,
+        "lines": [
+          {
+            "sku": "DL017",
+            "qty": 3,
+            "unit": "case"
+          },
+          {
+            "sku": "DL041",
+            "qty": 3,
+            "unit": "case"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C06",
+    "name": "Lemon Tree",
+    "aliases": {
+      "lunch chicken": "DL022",
+      "house rice": "DL042"
+    },
+    "history": [
+      {
+        "id": "C06-W1",
+        "days": 7,
+        "lines": [
+          {
+            "sku": "DL022",
+            "qty": 2,
+            "unit": "case"
+          },
+          {
+            "sku": "DL042",
+            "qty": 3,
+            "unit": "case"
+          }
+        ]
+      },
+      {
+        "id": "C06-W2",
+        "days": 14,
+        "lines": [
+          {
+            "sku": "DL022",
+            "qty": 3,
+            "unit": "case"
+          },
+          {
+            "sku": "DL042",
+            "qty": 3,
+            "unit": "case"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C07",
+    "name": "West Gate",
+    "aliases": {
+      "burger blend": "DL027",
+      "house rice": "DL043"
+    },
+    "history": [
+      {
+        "id": "C07-W1",
+        "days": 7,
+        "lines": [
+          {
+            "sku": "DL027",
+            "qty": 2,
+            "unit": "bag"
+          },
+          {
+            "sku": "DL043",
+            "qty": 3,
+            "unit": "bag"
+          }
+        ]
+      },
+      {
+        "id": "C07-W2",
+        "days": 14,
+        "lines": [
+          {
+            "sku": "DL027",
+            "qty": 3,
+            "unit": "bag"
+          },
+          {
+            "sku": "DL043",
+            "qty": 3,
+            "unit": "bag"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C08",
+    "name": "Tin Spoon",
+    "aliases": {
+      "roast cut": "DL032",
+      "house rice": "DL044"
+    },
+    "history": [
+      {
+        "id": "C08-W1",
+        "days": 7,
+        "lines": [
+          {
+            "sku": "DL032",
+            "qty": 2,
+            "unit": "case"
+          },
+          {
+            "sku": "DL044",
+            "qty": 3,
+            "unit": "case"
+          }
+        ]
+      },
+      {
+        "id": "C08-W2",
+        "days": 14,
+        "lines": [
+          {
+            "sku": "DL032",
+            "qty": 3,
+            "unit": "case"
+          },
+          {
+            "sku": "DL044",
+            "qty": 3,
+            "unit": "case"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C09",
+    "name": "Oak & Salt",
+    "aliases": {
+      "grill thighs": "DL033",
+      "house rice": "DL041"
+    },
+    "history": [
+      {
+        "id": "C09-W1",
+        "days": 7,
+        "lines": [
+          {
+            "sku": "DL033",
+            "qty": 2,
+            "unit": "case"
+          },
+          {
+            "sku": "DL041",
+            "qty": 3,
+            "unit": "case"
+          }
+        ]
+      },
+      {
+        "id": "C09-W2",
+        "days": 14,
+        "lines": [
+          {
+            "sku": "DL033",
+            "qty": 3,
+            "unit": "case"
+          },
+          {
+            "sku": "DL041",
+            "qty": 3,
+            "unit": "case"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C10",
+    "name": "Daybreak",
+    "aliases": {
+      "sandwich turkey": "DL038",
+      "house rice": "DL042"
+    },
+    "history": [
+      {
+        "id": "C10-W1",
+        "days": 7,
+        "lines": [
+          {
+            "sku": "DL038",
+            "qty": 2,
+            "unit": "case"
+          },
+          {
+            "sku": "DL042",
+            "qty": 3,
+            "unit": "case"
+          }
+        ]
+      },
+      {
+        "id": "C10-W2",
+        "days": 14,
+        "lines": [
+          {
+            "sku": "DL038",
+            "qty": 3,
+            "unit": "case"
+          },
+          {
+            "sku": "DL042",
+            "qty": 3,
+            "unit": "case"
+          }
+        ]
+      }
+    ]
+  }
+]
