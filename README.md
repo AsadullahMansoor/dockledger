@@ -1,5 +1,11 @@
 # DockLedger
 
+[**Open the live demo ↗**](https://dockledger-umber.vercel.app) · Start with the Pier Nine WhatsApp order. Pick DL004, approve, then check **Orders** for the receipt.
+
+The public Vercel demo uses the same Python catalog matcher in rules mode and a stateless Next.js mock ERP. Drafts, corrections and receipts live in the current tab's session storage. Reset demo clears that tab. Text goes to the Python function for processing, so use synthetic data only. There is no shared database, Ollama or embedding service on the public site. The local setup below runs the full stack.
+
+To verify the deployment with Node 24, run `node scripts/check-deployment.mjs https://dockledger-umber.vercel.app`. This exercises the client session logic against the live API routes using disposable synthetic data.
+
 **Two cases of ahi. Which two?** A sales rep can order ten pounds of yellowfin in two five-pound bags or five two-pound bags. The weight matches. The inventory codes differ. DockLedger asks a person which pack goes on the truck, remembers their correction for that buyer, and writes an approved order once.
 
 A local food-distribution order desk built with Python, FastAPI, PostgreSQL and Next.js. **All messages, buyers, catalog entries, prices and orders are synthetic.** No real customer systems or paid API keys required.
@@ -149,4 +155,5 @@ python -m pytest -q
 - “Same as last week” uses a static history snapshot. Edits are explicit full replacements, never implicit partial patches. A person must confirm omissions. Mixed intents, negation, multiline prose, unusual dates and unfamiliar units can defeat the simple parser. Similarity scores are ranking features, not calibrated probabilities.
 - This is a synchronous local prototype. Production would need authenticated reviewers, monitored durable workers, an alias audit trail, real customer holdouts and versioned catalog snapshots. No voicemail, fax, OCR or external ERP.
 - Local verification used PostgreSQL 19 on loopback because Docker was unavailable. Compose specifies PostgreSQL 17. The database and API tests used real transactions, and the model-failure tests used controlled endpoints. The default Compose and Ollama combination has not been run here.
+
 
