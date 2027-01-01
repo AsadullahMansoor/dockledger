@@ -1,8 +1,8 @@
 # DockLedger
 
-[**Open the live demo ↗**](https://dockledger-umber.vercel.app) · Start with the Pier Nine WhatsApp order. Pick DL004, approve, then check **Orders** for the receipt.
+[**Open the live demo ↗**](https://dockledger-umber.vercel.app) · Start with the Pier Nine WhatsApp order. Pick DL004, approve, then check **History** for the approved order.
 
-The public Vercel demo uses the same Python catalog matcher in rules mode and a stateless Next.js mock ERP. Drafts, corrections and receipts live in the current tab's session storage. Reset demo clears that tab. Text goes to the Python function for processing, so use synthetic data only. There is no shared database, Ollama or embedding service on the public site. The local setup below runs the full stack.
+The public Vercel demo uses the same Python catalog matcher in rules mode and a stateless Next.js mock ERP. Drafts, corrections and receipts live in the current tab's session storage. Close the tab to end that session. Text goes to the Python function for processing, so use synthetic data only. There is no shared database, Ollama or embedding service on the public site. The local setup below runs the full stack.
 
 To verify the deployment with Node 24, run `node scripts/check-deployment.mjs https://dockledger-umber.vercel.app`. This exercises the client session logic against the live API routes using disposable synthetic data.
 
@@ -14,12 +14,27 @@ A local food-distribution order desk built with Python, FastAPI, PostgreSQL and 
 
 ## Three-minute walkthrough
 
-After startup, open [the inbox](http://127.0.0.1:3000).
+Open [the demo inbox](https://dockledger-umber.vercel.app) or [the local desk](http://127.0.0.1:3000) after startup.
 
-1. Select **New message**, choose Pier Nine and enter `2 cases Cape yellowfin tuna`. Use a new message ID. The right panel shows the top three candidates. Even though Pier Nine has bought DL001, history alone cannot settle this pack choice.
-2. Check DL001 (2 × 5 lb) against DL004 (5 × 2 lb). Suppose the buyer confirms the latter. Select DL004 and **Approve to ERP**. Check the order and versioned receipt under **Orders**.
-3. Repeat the exact text, channel, customer and ID. No additional write is made. Use a fresh ID to see the saved buyer alias. A different buyer has a separate vocabulary.
-4. Try `same as last week` or `cancel C01-W1`. Verify the target carefully. Changes replace a complete basket. A cancellation closes an order without removing its history.
+1. In the demo, open the Pier Nine WhatsApp order. The total is partial because the pack is unknown. Open the product selector on the flagged line. Its first group shows the three closest matches.
+2. Compare DL001 (2 × 5 lb) and DL004 (5 × 2 lb). Suppose the buyer confirms the latter. Select DL004. Check the recalculated total, choose **Approve order**, then expand the new order in **History**.
+3. Arrow keys move between orders. Enter opens a focused inbox row. On the focused order, Enter approves a clear draft. Text fields and selectors keep their native keyboard behavior. Review warnings, cancellations and replacements require manual attention.
+4. From the [local FastAPI docs](http://127.0.0.1:8000/docs), send synthetic text via `POST /messages`. Repeating a channel, customer, message and ID returns the existing record. Use a new ID to try a learned alias. A different buyer has its own vocabulary.
+
+### Review screen checks
+
+The [browser tests](tests/review.spec.ts) cover the 1440px and 390px layouts, WCAG A/AA rules in axe, editing, blocked approvals, keyboard navigation and the history receipt. Run from the project root with Node 24. Each test gets a fresh browser context. These are automated checks, not a certification of WCAG conformance.
+
+```sh
+npx playwright install chromium
+DOCK_URL=https://dockledger-umber.vercel.app npx playwright test tests/review.spec.ts --workers=1
+```
+
+| Screen | Desktop | Mobile |
+|---|---|---|
+| Inbox | [1440px](screenshots/inbox-1440.png) | [390px](screenshots/inbox-390.png) |
+| Order review | [1440px](screenshots/order-1440.png) | [390px](screenshots/order-390.png) |
+| History | [1440px](screenshots/history-1440.png) | [390px](screenshots/history-390.png) |
 
 For a terminal demo, use the deterministic mode below and run `python scripts/trace.py`. It simulates one reviewer selection, writes a synthetic order, replays it, then tests the learned phrase on two buyers. Example from the local run:
 
@@ -155,5 +170,3 @@ python -m pytest -q
 - “Same as last week” uses a static history snapshot. Edits are explicit full replacements, never implicit partial patches. A person must confirm omissions. Mixed intents, negation, multiline prose, unusual dates and unfamiliar units can defeat the simple parser. Similarity scores are ranking features, not calibrated probabilities.
 - This is a synchronous local prototype. Production would need authenticated reviewers, monitored durable workers, an alias audit trail, real customer holdouts and versioned catalog snapshots. No voicemail, fax, OCR or external ERP.
 - Local verification used PostgreSQL 19 on loopback because Docker was unavailable. Compose specifies PostgreSQL 17. The database and API tests used real transactions, and the model-failure tests used controlled endpoints. The default Compose and Ollama combination has not been run here.
-
-

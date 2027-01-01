@@ -16,7 +16,7 @@ globalThis.fetch = async (path, options) => {
   return r;
 };
 const html = await (await fetch("/")).text();
-assert.match(html, /Interactive demo/);
+assert.match(html, /Synthetic demo/);
 const d = await runDemo("/desk");
 assert.equal(d.products.length, 200);
 assert.equal(d.inbox[0].state, "review");

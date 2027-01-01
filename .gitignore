@@ -11,3 +11,5 @@ __pycache__/
 *.sqlite*
 
 .vercel/
+test-results/
+playwright-report/
