@@ -1,0 +1,10 @@
+.venv
+.local
+.next
+node_modules
+.env*
+__pycache__
+**/__pycache__
+.pytest_cache
+.ruff_cache
+

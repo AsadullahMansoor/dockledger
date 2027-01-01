@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import "./screen.css";
+import { runDemo, resetDemo } from "./demo";
+const hosted = process.env.NEXT_PUBLIC_DEMO === "1";
 
 type Product = {
   sku: string;
@@ -25,7 +27,7 @@ type Line = {
     semantic: number;
   }[];
 };
-type Order = {
+export type Order = {
   id: string;
   customer: string;
   lines: Line[];
@@ -33,14 +35,14 @@ type Order = {
   cancelled: boolean;
   updated: string;
 };
-type Draft = {
+export type Draft = {
   intent: string;
   target: string | null;
   lines: Line[];
   reasons: string[];
   provider: string;
 };
-type Message = {
+export type Message = {
   id: string;
   customer: string;
   body: string;
@@ -51,7 +53,7 @@ type Message = {
   error: string | null;
   created: string;
 };
-type Desk = {
+export type Desk = {
   customers: { id: string; name: string }[];
   products: Product[];
   orders: Order[];
@@ -64,6 +66,7 @@ const money = (n: number) =>
 const human = (s: string) => s.replaceAll("_", " ");
 const blank: Line = { sku: null, qty: 1, unit: null };
 async function request(path: string, body?: unknown) {
+  if (hosted) return runDemo(path, body);
   const r = await fetch(
     api + path,
     body === undefined
@@ -102,7 +105,9 @@ export default function Home() {
       fail("");
     } catch {
       fail(
-        "Cannot connect to FastAPI. Check port 8000 and the PostgreSQL service.",
+        hosted
+          ? "Could not load the demo. Check browser storage and refresh."
+          : "Cannot connect to FastAPI. Check port 8000 and the PostgreSQL service.",
       );
     }
   }
@@ -190,6 +195,23 @@ export default function Home() {
             </button>
           </div>
         </div>
+        {hosted && (
+          <div className="demoNotice">
+            <span>
+              <b>Interactive demo</b> · Python rules · Synthetic data only ·
+              Changes stay in this tab
+            </span>
+            <button
+              disabled={busy}
+              onClick={() => {
+                resetDemo();
+                location.reload();
+              }}
+            >
+              Reset demo
+            </button>
+          </div>
+        )}
         {error && (
           <p role="alert" className="warn">
             {error}
@@ -239,7 +261,7 @@ export default function Home() {
               <textarea
                 required
                 value={text}
-                maxLength={4000}
+                maxLength={hosted ? 1000 : 4000}
                 onChange={(e) => write(e.target.value)}
               />
             </label>
@@ -625,4 +647,3 @@ function Editor({
     </section>
   );
 }
-

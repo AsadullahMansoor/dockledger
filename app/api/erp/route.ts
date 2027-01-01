@@ -38,6 +38,53 @@ const error = (message: string, status: number) =>
   Response.json({ error: message }, { status });
 
 export async function POST(req: Request) {
+  if (process.env.NEXT_PUBLIC_DEMO === "1") {
+    // For the public sandbox the caller owns a private tab snapshot. No shared database.
+    const input = await req.json().catch(() => null);
+    if (!input || typeof input !== "object") return error("Invalid order", 422);
+    const { prior, ...proposal } = input;
+    const checked = payload.safeParse(proposal);
+    if (!checked.success)
+      return error("Check the product, quantity and unit", 422);
+    const p = checked.data;
+    if (new Set(p.lines.map((l) => l.sku)).size !== p.lines.length)
+      return error("Combine duplicate products", 422);
+    const now = new Date().toISOString();
+    if (p.intent === "new")
+      return Response.json({
+        id: "PO-" + p.id,
+        customer: p.customer,
+        lines: p.lines,
+        version: 1,
+        cancelled: false,
+        updated: now,
+      });
+    const existing = z
+      .object({
+        id: z.string(),
+        customer: z.string(),
+        version: z.number().int(),
+        cancelled: z.boolean(),
+        lines: z.array(line).max(50),
+      })
+      .safeParse(prior);
+    if (
+      !existing.success ||
+      existing.data.cancelled ||
+      existing.data.customer !== p.customer ||
+      existing.data.version !== p.version ||
+      existing.data.id !== p.target
+    )
+      return error("Select a current open order for this buyer", 409);
+    return Response.json({
+      ...existing.data,
+      lines: p.intent === "cancel" ? existing.data.lines : p.lines,
+      version: existing.data.version + 1,
+      cancelled: p.intent === "cancel",
+      updated: now,
+    });
+  }
+
   if (
     req.headers.get("authorization") !==
     "Bearer " + (process.env.ERP_TOKEN || "demo-local")

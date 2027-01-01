@@ -322,3 +322,20 @@ footer {
     border: 0;
   }
 }
+.demoNotice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 1px solid #cadbd2;
+  border-radius: 10px;
+  background: #e7f0e8;
+  color: #2a5046;
+  font-size: 13px;
+}
+.demoNotice button {
+  padding: 5px 10px;
+  white-space: nowrap;
+}
