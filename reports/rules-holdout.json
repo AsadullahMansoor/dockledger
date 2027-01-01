@@ -1,0 +1,30 @@
+{
+  "split": "holdout",
+  "provider": "rules",
+  "embeddings": "off",
+  "intent": {
+    "correct": 30,
+    "total": 30,
+    "percent": 100.0
+  },
+  "sku": {
+    "correct": 28,
+    "total": 28,
+    "percent": 100.0
+  },
+  "quantity": {
+    "correct": 29,
+    "total": 29,
+    "percent": 100.0
+  },
+  "fully_correct_orders": {
+    "correct": 28,
+    "total": 28,
+    "percent": 100.0
+  },
+  "ready_messages": 20,
+  "wrong_items_marked_ready": 0,
+  "required_review_missed": 0,
+  "errors": 0,
+  "automatically_written": 0
+}
