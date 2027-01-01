@@ -55,18 +55,22 @@ def seed():
         for c in customers.values()
         for o in c["history"]
     ]
+    orders.sort(key=lambda row: row["updated"], reverse=True)
     examples = json.loads(Path("data/dev.json").read_text(encoding="utf8"))[:7]
     first = Sample(
         id="pier-101",
         customer="C01",
         channel="WhatsApp",
-        body="2 cases Cape yellowfin tuna",
+        body="Hi, could you send 2 cases Cape yellowfin tuna, 3 cases house rice and 1 case Atlas spinach for tomorrow? Thanks!",
     )
+    inbox = [intake(first)] + [intake(Sample(**e)) for e in examples]
+    for row, minutes in zip(inbox, [2, 8, 14, 26, 31, 39, 47, 55]):
+        row["created"] = now - timedelta(minutes=minutes)
     return dict(
         products=list(products.values()),
         customers=list(customers.values()),
         orders=orders,
         receipts=[],
         aliases={},
-        inbox=[intake(first)] + [intake(Sample(**e)) for e in examples],
+        inbox=inbox,
     )
