@@ -163,9 +163,16 @@ for i,row in enumerate(raw.splitlines()):
     for pair in labels.split(',') if labels!='-' else []:
         s,q=pair.split(':')
         lines.append(dict(sku=f'DL{int(s):03}' if s!='?' else None,qty=int(q) if q!='?' else None))
+    for item in lines:
+        item['unit']=products[int(item['sku'][2:])-1]['unit'] if item['sku'] else 'case'
+        if i+1 in (56,57): item['unit']=None
+        if i+1==62: item['unit']='bag'
+    ref=next((w for w in text.split() if '-W' in w),None)
     rows.append(dict(id=f'S{i+1:03}',customer=f'C{int(n):02}',body=text,channel=['text','email','WhatsApp'][i%3],
-                     gold=dict(intent=intent,lines=lines,review=55<=i+1<=62 or intent!='new')))
+                     gold=dict(target=ref,intent=intent,lines=lines,review=55<=i+1<=62 or intent!='new')))
 assert len(rows)==80 and len(products)==200
 random.Random(86152).shuffle(rows)
 save('dev',rows[:50])
 save('holdout',rows[50:])
+
+
